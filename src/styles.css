@@ -629,7 +629,7 @@ a {
 img.socialIcon {
   height: 22px;
   width: 22px;
-  filter: invert(88%) sepia(9%) saturate(360%) hue-rotate(185deg) brightness(96%);
+  opacity: 0.85;
 }
 
 /* ---------- responsive ---------- */
