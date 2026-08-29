@@ -1,31 +1,65 @@
 /**
  * Header component
  *
- * Top navigation bar for your site. Set to remain visible as the
- * user scrolls so that they can constantly reach any part of your page.
+ * Sticky navigation that stays reachable while scrolling the page.
  */
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+import { profile } from "../data";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
+  { href: "#contact", label: "Contact" },
+];
 
 const Header = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div
-      style={{
-        position: "fixed",
-        display: "flex",
-        justifyContent: "center",
-        gap: "2rem",
-        background: "rgba(255,255,255,0.75)",
-        padding: "1rem",
-        top: 0,
-        width: "100%",
-        zIndex: 10,
-      }}
-    >
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#footer">Contact</a>
-    </div>
+    <header className={scrolled ? "site-header scrolled" : "site-header"}>
+      <nav className="nav">
+        <a className="brand" href="#top">
+          <span className="brand-mark">SM</span>
+          <span className="brand-name">{profile.shortName}</span>
+        </a>
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-label="Toggle navigation"
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <ul className={open ? "nav-links open" : "nav-links"}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a className="nav-cta" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
+              Hire me
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 };
 
